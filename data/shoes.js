@@ -7,7 +7,7 @@ window.SHOES = [
     brand: 'Nike',
     name: 'Nike Pegasus Premium',
     category: 'Running',
-    price: 25000,
+    price: 19295,
     rating: 4.9,
     releaseOrder: 9,
     badge: 'LATEST DROP',
@@ -41,7 +41,7 @@ window.SHOES = [
     rating: 4.9,
     releaseOrder: 9,
     badge: 'HOT',
-    colorway: 'Carbon Black / Electric Emerald',
+    colorway: 'Sun Stream / PUMA Black / White',
     image: 'assets/puma-fastr-nitro-3.jpg',
     sizes: [6, 7, 8, 9, 10, 11],
     description:
