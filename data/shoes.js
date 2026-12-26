@@ -7,7 +7,7 @@ window.SHOES = [
     brand: 'Nike',
     name: 'Nike Pegasus Premium',
     category: 'Running',
-    price: 19295,
+    price: 25000,
     rating: 4.9,
     releaseOrder: 9,
     badge: 'LATEST DROP',
