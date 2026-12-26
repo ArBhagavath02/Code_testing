@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRIDE — Latest Nike, Puma &amp; Adidas Drops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar (Spotify-inspired) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-card sidebar-brand-nav">
+        <a href="#top" class="brand-logo" id="logoHome">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 16c3-1 5-4 7-8l2 5c2 1 4 1 7 2-2 3-5 4-9 4H6a2 2 0 0 1-2-3Z"/>
+            </svg>
+          </span>
+          <span class="brand-text">STRIDE</span>
+        </a>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-nav="all" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h5v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6h5V7.577l-7.5-4.33z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-nav="wishlist" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Saved Kicks</span>
+            <span class="nav-badge" id="sidebarWishlistCount">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-card sidebar-library">
+        <div class="library-header">
+          <span class="library-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg>
+            Brands &amp; Drops
+          </span>
+        </div>
+
+        <div class="sidebar-brands">
+          <button class="sidebar-brand-btn" data-brand-filter="Nike" type="button">
+            <span class="brand-dot nike"></span>
+            <span class="brand-btn-info">
+              <strong>Nike</strong>
+              <small>2 Latest Drops</small>
+            </span>
+          </button>
+          <button class="sidebar-brand-btn" data-brand-filter="Puma" type="button">
+            <span class="brand-dot puma"></span>
+            <span class="brand-btn-info">
+              <strong>Puma</strong>
+              <small>2 Latest Drops</small>
+            </span>
+          </button>
+          <button class="sidebar-brand-btn" data-brand-filter="Adidas" type="button">
+            <span class="brand-dot adidas"></span>
+            <span class="brand-btn-info">
+              <strong>Adidas</strong>
+              <small>2 Latest Drops</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="sidebar-promo">
+          <span class="promo-pill">LIVE OFFER</span>
+          <h4>50% OFF Storewide</h4>
+          <p>Use code <strong>DROP50</strong> — applied automatically at your <strong>Cart Total Billing</strong>.</p>
+          <button class="btn-green-sm" id="reopenPromoBtn" type="button">View 50% Offer</button>
+        </div>
+
+        <div class="sidebar-meta">
+          <span class="status-dot"></span>
+          <span>2025–2026 Verified Lineup</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-view" id="top">
+      <!-- Sticky Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search Nike, Puma, Adidas, running..."
+              aria-label="Search shoes"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="offer-chip" id="topOfferBtn" type="button" title="View 50% OFF Offer">
+            <span class="offer-dot"></span>
+            <span id="topOfferLabel">50% OFF · DROP50</span>
+          </button>
+
+          <button class="icon-btn" id="topWishlistBtn" type="button" aria-label="View saved kicks">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="chip-count" id="topWishlistCount">0</span>
+          </button>
+
+          <button class="cart-pill-btn" id="openCartBtn" type="button" aria-label="Open shopping cart">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>Cart</span>
+            <span class="cart-count" id="cartBadge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-pad">
+        <!-- Hero Banner -->
+        <section class="hero-banner" aria-label="Featured 2026 Collection">
+          <img src="assets/hero-sneakers.jpg" alt="Latest Nike, Puma, and Adidas sneaker lineup" class="hero-bg-img" />
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">
+              <span class="eyebrow-pulse"></span>
+              NEW SEASON · 2026 COLLECTION
+            </span>
+            <h1 class="hero-title">Fresh Drops.<br /><span>Play Loud.</span></h1>
+            <p class="hero-subtitle">
+              Curated performance runners and terrace icons from <strong>Nike</strong>, <strong>Puma</strong>, and <strong>Adidas</strong>. Regular tags on browse — <strong>50% OFF</strong> unlocks on your <strong>Cart Total Billing</strong>.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-primary">Shop Latest Drops</a>
+              <button class="btn-secondary" id="heroOfferBtn" type="button">Claim 50% Offer</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spotify-style Quick Brand Tiles -->
+        <section class="brand-tiles-section" aria-label="Shop by brand">
+          <h2 class="section-heading">Featured Brands</h2>
+          <div class="brand-tiles" id="brandTiles">
+            <button class="brand-tile" data-tile-brand="Nike" type="button">
+              <img src="assets/nike-pegasus-premium.jpg" alt="Nike sneakers" />
+              <div class="brand-tile-info">
+                <strong>Nike</strong>
+                <span>Pegasus · Vomero</span>
+              </div>
+              <span class="tile-play" aria-hidden="true">→</span>
+            </button>
+            <button class="brand-tile" data-tile-brand="Puma" type="button">
+              <img src="assets/puma-speedcat-og.jpg" alt="Puma sneakers" />
+              <div class="brand-tile-info">
+                <strong>Puma</strong>
+                <span>NITRO · Speedcat</span>
+              </div>
+              <span class="tile-play" aria-hidden="true">→</span>
+            </button>
+            <button class="brand-tile" data-tile-brand="Adidas" type="button">
+              <img src="assets/adidas-handball-spezial.jpg" alt="Adidas sneakers" />
+              <div class="brand-tile-info">
+                <strong>Adidas</strong>
+                <span>Ultraboost · Spezial</span>
+              </div>
+              <span class="tile-play" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Catalog Controls & Grid -->
+        <section class="catalog-section" id="catalog" aria-label="Sneaker catalog">
+          <div class="catalog-header">
+            <div>
+              <h2 class="section-heading" id="catalogTitle">Latest Collections</h2>
+              <p class="catalog-sub" id="catalogCount">Showing 6 shoes · 50% discount applies after Cart Total Billing</p>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sr-only">Sort shoes</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Sort: Newest Drop</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="chip-group" role="group" aria-label="Filter by brand">
+              <button class="filter-chip active" data-brand="All" type="button">All Brands</button>
+              <button class="filter-chip" data-brand="Nike" type="button">Nike</button>
+              <button class="filter-chip" data-brand="Puma" type="button">Puma</button>
+              <button class="filter-chip" data-brand="Adidas" type="button">Adidas</button>
+            </div>
+            <div class="chip-group" role="group" aria-label="Filter by category">
+              <button class="filter-chip active" data-category="All" type="button">All Styles</button>
+              <button class="filter-chip" data-category="Running" type="button">Running</button>
+              <button class="filter-chip" data-category="Lifestyle" type="button">Lifestyle</button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">👟</div>
+            <h3 id="emptyTitle">No kicks match your search</h3>
+            <p id="emptyDesc">Try clearing your filters or switching brands.</p>
+            <button class="btn-secondary" id="resetFiltersBtn" type="button">Reset Filters</button>
+          </div>
+        </section>
+
+        <!-- Perks Strip -->
+        <section class="perks-grid" aria-label="Store benefits">
+          <div class="perk-card">
+            <span class="perk-icon">✓</span>
+            <div>
+              <h4>100% Authentic Drops</h4>
+              <p>Direct latest-season releases from Nike, Puma &amp; Adidas.</p>
+            </div>
+          </div>
+          <div class="perk-card">
+            <span class="perk-icon">%</span>
+            <div>
+              <h4>Billing-Time 50% Discount</h4>
+              <p>No confusing markups — full 50% savings deducted on Cart Total Billing.</p>
+            </div>
+          </div>
+          <div class="perk-card">
+            <span class="perk-icon">⚡</span>
+            <div>
+              <h4>Free Express Shipping</h4>
+              <p>Complimentary doorstep delivery &amp; 14-day hassle-free returns.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <p><strong>STRIDE</strong> · Demo sneaker storefront built for testing Nike, Puma &amp; Adidas collections. All checkout orders are simulated.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Spotify-style Bottom Sticky Bar -->
+  <div class="player-bar" id="playerBar" role="region" aria-label="Live cart status bar">
+    <div class="player-left">
+      <img src="assets/nike-pegasus-premium.jpg" alt="" class="player-thumb" id="barThumb" />
+      <div class="player-track">
+        <strong id="barTitle">Nike Pegasus Premium</strong>
+        <span id="barSub">Latest 2026 Drop · ₹19,295</span>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <div class="billing-status-text" id="barStatusText">Add shoes to your cart — 50% OFF unlocks at Total Billing</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="barProgress"></div>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button class="btn-green-sm" id="barCartBtn" type="button">Cart &amp; Billing (<span id="barCartCount">0</span>)</button>
+    </div>
+  </div>
+
+  <!-- 50% Discount Pop-up (Opens on App Load) -->
+  <div class="modal-backdrop open" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoHeading">
+    <div class="promo-modal-card">
+      <button class="modal-close" id="closePromoX" type="button" aria-label="Close discount popup">✕</button>
+      <div class="promo-modal-visual">
+        <img src="assets/hero-sneakers.jpg" alt="Featured Nike, Puma and Adidas 50% off drop" />
+        <div class="promo-visual-fade"></div>
+        <span class="promo-floating-tag">LIMITED TIME DROP</span>
+      </div>
+      <div class="promo-modal-body">
+        <p class="promo-kicker">EXCLUSIVE WELCOME OFFER</p>
+        <h2 id="promoHeading" class="promo-big"><span>50%</span> OFF</h2>
+        <p class="promo-copy">
+          On the latest <strong>Nike</strong>, <strong>Puma</strong> &amp; <strong>Adidas</strong> collections.
+          Discount is applied <strong>after your Cart Total Billing</strong> — not before.
+        </p>
+
+        <div class="promo-code-box">
+          <span class="promo-code-label">CODE</span>
+          <strong class="promo-code-val">DROP50</strong>
+          <button class="copy-code-btn" id="copyCodeBtn" type="button">Copy</button>
+        </div>
+
+        <div class="promo-modal-actions">
+          <button class="btn-primary full-width" id="claimPromoBtn" type="button">Claim 50% Off at Billing</button>
+          <button class="btn-ghost full-width" id="skipPromoBtn" type="button">Continue Without Offer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalShoeName">
+    <div class="product-modal-card">
+      <button class="modal-close" id="closeProductModal" type="button" aria-label="Close product details">✕</button>
+      <div class="product-modal-grid">
+        <div class="product-modal-img-wrap">
+          <img id="modalShoeImg" src="" alt="" />
+          <span class="card-badge" id="modalShoeBadge">NEW</span>
+        </div>
+        <div class="product-modal-info">
+          <div class="modal-meta-row">
+            <span class="modal-brand" id="modalShoeBrand">Nike</span>
+            <span class="modal-rating" id="modalShoeRating">★ 4.9</span>
+          </div>
+          <h2 id="modalShoeName">Shoe Name</h2>
+          <p class="modal-colorway" id="modalShoeColorway"></p>
+          <p class="modal-desc" id="modalShoeDesc"></p>
+
+          <div class="modal-price-box">
+            <strong id="modalShoePrice">₹0</strong>
+            <span class="billing-hint">50% OFF applied at Cart Total Billing</span>
+          </div>
+
+          <div class="size-section">
+            <div class="size-label-row">
+              <span>Select UK Size</span>
+              <span class="size-selected-label" id="selectedSizeLabel">UK 8</span>
+            </div>
+            <div class="size-grid" id="sizeGrid"></div>
+          </div>
+
+          <div class="modal-cta-row">
+            <button class="btn-primary grow" id="modalAddToCartBtn" type="button">Add to Cart</button>
+            <button class="icon-btn large" id="modalWishlistBtn" type="button" aria-label="Save to wishlist">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Cart & Total Billing Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart and billing">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerTitle">Your Cart</h2>
+        <p class="drawer-subtitle" id="drawerSubtitle">0 items</p>
+      </div>
+      <button class="modal-close static" id="closeCartBtn" type="button" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Step 1: Cart Items -->
+    <div class="drawer-body" id="cartStage">
+      <div class="cart-items-list" id="cartItemsList"></div>
+      <div class="empty-cart hidden" id="emptyCart">
+        <div class="empty-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Add Nike, Puma, or Adidas kicks to calculate your total billing and unlock 50% OFF.</p>
+        <button class="btn-primary" id="browseFromCartBtn" type="button">Browse Collection</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="cart-subtotal-row">
+        <span>Cart Subtotal (Regular Price)</span>
+        <strong id="cartSubtotalVal">₹0</strong>
+      </div>
+      <div class="billing-note-box" id="cartDiscountNote">
+        <span class="note-dot"></span>
+        <span>Discount is <strong>not deducted yet</strong> — proceed to Total Billing to apply <strong>50% OFF</strong>.</span>
+      </div>
+      <button class="btn-primary full-width" id="proceedBillingBtn" type="button">Proceed to Total Billing</button>
+    </div>
+
+    <!-- Step 2: Total Billing Summary (50% Discount Applies Here!) -->
+    <div class="drawer-body hidden" id="billingStage">
+      <button class="back-link" id="backToCartBtn" type="button">← Back to Cart Items</button>
+
+      <div class="billing-card">
+        <h3>Total Billing Summary</h3>
+        <div class="billing-line">
+          <span>Cart Items Subtotal (<span id="billingItemCount">0</span>)</span>
+          <span id="billingSubtotal">₹0</span>
+        </div>
+        <div class="billing-line">
+          <span>Express Shipping</span>
+          <span class="text-green">FREE</span>
+        </div>
+
+        <div class="promo-toggle-card" id="promoToggleCard">
+          <div class="promo-toggle-top">
+            <label class="promo-check-label">
+              <input type="checkbox" id="applyDiscountCheckbox" />
+              <span>Apply <strong>50% OFF</strong> (Code: <strong>DROP50</strong>)</span>
+            </label>
+          </div>
+          <small id="promoToggleHint">Applied on your Cart Total Billing</small>
+        </div>
+
+        <div class="billing-line discount-line hidden" id="billingDiscountRow">
+          <span>50% Storewide Discount (DROP50)</span>
+          <strong class="text-green" id="billingDiscountVal">-₹0</strong>
+        </div>
+
+        <div class="billing-divider"></div>
+
+        <div class="billing-total-line">
+          <span>Final Total Payable</span>
+          <strong id="billingFinalTotal">₹0</strong>
+        </div>
+        <p class="savings-banner hidden" id="savingsBanner">You save ₹0 on this order!</p>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm">
+        <h3>Delivery Details (Test Order)</h3>
+        <input type="text" id="custName" placeholder="Full Name" required />
+        <input type="email" id="custEmail" placeholder="Email Address" required />
+        <input type="text" id="custAddress" placeholder="Delivery City / Address" required />
+        <button class="btn-primary full-width" type="submit" id="placeOrderBtn">Place Order</button>
+      </form>
+    </div>
+
+    <!-- Step 3: Order Confirmed -->
+    <div class="drawer-body hidden" id="confirmStage">
+      <div class="confirm-box">
+        <div class="confirm-check">✓</div>
+        <h2>Order Confirmed!</h2>
+        <p class="order-id">Order ID: <strong id="confirmOrderId">#STR-000000</strong></p>
+        <p class="confirm-sub" id="confirmSummary"></p>
+        <div class="confirm-totals">
+          <div class="billing-line">
+            <span>Subtotal</span>
+            <span id="confirmSubtotal">₹0</span>
+          </div>
+          <div class="billing-line hidden" id="confirmDiscountLine">
+            <span>50% Billing Discount</span>
+            <strong class="text-green" id="confirmDiscount">-₹0</strong>
+          </div>
+          <div class="billing-divider"></div>
+          <div class="billing-total-line">
+            <span>Total Paid</span>
+            <strong id="confirmTotal">₹0</strong>
+          </div>
+        </div>
+        <button class="btn-primary full-width" id="continueShoppingBtn" type="button">Continue Shopping</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/shoes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
